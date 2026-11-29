@@ -1,9 +1,9 @@
 {
-  "tag_name": "v0.1.2",
-  "published_at": "2026-11-29T16:55:51Z",
+  "tag_name": "v0.1.3",
+  "published_at": "2026-11-29T17:28:30Z",
   "html_url": "https://bpds2004.github.io/aulyn-app/download/",
   "assets": [
-    { "name": "aulyn-android.apk", "size": 81996846, "browser_download_url": "https://bpds2004.github.io/aulyn-app/downloads/aulyn-android.apk" },
-    { "name": "aulyn-windows-setup.exe", "size": 14658419, "browser_download_url": "https://bpds2004.github.io/aulyn-app/downloads/aulyn-windows-setup.exe" }
+    { "name": "aulyn-android.apk", "size": 82160942, "browser_download_url": "https://bpds2004.github.io/aulyn-app/downloads/aulyn-android.apk" },
+    { "name": "aulyn-windows-setup.exe", "size": 14684728, "browser_download_url": "https://bpds2004.github.io/aulyn-app/downloads/aulyn-windows-setup.exe" }
   ]
 }
