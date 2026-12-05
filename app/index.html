@@ -24,10 +24,45 @@
   <style>
     /* What is seen while the app is fetched: the colour it opens in. */
     html, body { margin: 0; height: 100%; background: #0e1312; }
-    @media (prefers-color-scheme: light) { html, body { background: #fafbfa; } }
+    #loading {
+      position: fixed; inset: 0; display: grid; place-content: center;
+      justify-items: center; gap: 20px; color: #9fb0ae;
+      font: 500 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    #loading i {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 3px solid rgba(116, 178, 181, .25); border-top-color: #74b2b5;
+      animation: turn .9s linear infinite;
+    }
+    #loading small { font-size: 13px; opacity: .8; max-width: 260px; text-align: center; }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { #loading i { animation-duration: 4s; } }
+    @media (prefers-color-scheme: light) {
+      html, body { background: #fafbfa; }
+      #loading { color: #4b5b59; }
+      #loading i { border-color: rgba(13, 78, 85, .2); border-top-color: #0d4e55; }
+    }
   </style>
 </head>
 <body>
+  <!-- The first visit fetches the whole app, which takes a while on a
+       phone's connection. Said in words, and gone at the first frame. -->
+  <div id="loading" role="status" aria-live="polite">
+    <i aria-hidden="true"></i>
+    <span data-pt="A abrir o Aulyn…" data-en="Opening Aulyn…">A abrir o Aulyn…</span>
+    <small data-pt="A primeira vez demora mais: a app está a ser descarregada."
+           data-en="The first time takes longer: the app is being downloaded.">A primeira vez demora mais: a app está a ser descarregada.</small>
+  </div>
+  <script>
+    (function () {
+      var box = document.getElementById('loading');
+      if (!/^pt/i.test(navigator.language || 'pt')) {
+        box.querySelectorAll('[data-en]').forEach(function (e) { e.textContent = e.dataset.en; });
+        document.documentElement.lang = 'en';
+      }
+      window.addEventListener('flutter-first-frame', function () { box.remove(); });
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
