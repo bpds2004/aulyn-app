@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Replaced by `flutter build web --base-href`: the app is served from a
+       folder of the site, not from its root. -->
+  <base href="/aulyn-app/app/">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Aulyn — tudo o que estudas, num só sítio. Versão web.">
+  <meta name="theme-color" content="#0d4e55">
+
+  <!-- Added to an iPhone's home screen, it opens without the browser's bars. -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Aulyn">
+  <link rel="apple-touch-icon" href="icons/Icon-maskable-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Aulyn</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    /* What is seen while the app is fetched: the colour it opens in. */
+    html, body { margin: 0; height: 100%; background: #0e1312; }
+    @media (prefers-color-scheme: light) { html, body { background: #fafbfa; } }
+  </style>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
